@@ -1,0 +1,974 @@
+/* login page style part (4-220)*/
+/* --- 1. THE BRIGHT VIBRANT STAGE --- */
+.main-bg {
+    /* Base color is a clean Mint White to stay bright and attractive */
+    -fx-background-color:
+            #f0fdfa,
+            radial-gradient(center 20% 20%, radius 80%, rgba(16, 185, 129, 0.25), transparent),
+            radial-gradient(center 80% 80%, radius 80%, rgba(14, 165, 233, 0.2), transparent);
+
+    /* Clear separation from the system title bar */
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* --- 2. THE SPECIAL ORBS (Bright & Glowing) --- */
+.orb-blue {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, #0ea5e9, transparent);
+    -fx-opacity: 0.5;
+    -fx-effect: dropshadow(three-pass-box, rgba(14, 165, 233, 0.4), 80, 0, 0, 0);
+}
+
+.orb-green {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, #10b981, transparent);
+    -fx-opacity: 0.45;
+    -fx-effect: dropshadow(three-pass-box, rgba(16, 185, 129, 0.4), 80, 0, 0, 0);
+}
+
+/* --- 3. THE FROSTED GLASS CARD --- */
+.glass-card {
+    -fx-background-color: rgba(255, 255, 255, 0.65);
+    -fx-background-radius: 40;
+    -fx-border-color: rgba(255, 255, 255, 0.95);
+    -fx-border-radius: 40;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 40, 0, 0, 10);
+}
+
+/* --- 4. BRANDING & LABELS (THE MISSING STYLES) --- */
+.brand-logo {
+    -fx-text-fill: #0d9488; /* Deep Teal Emerald */
+    -fx-font-weight: bold;
+    -fx-font-size: 56px;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #64748b; /* Soft Slate Gray */
+    -fx-font-size: 14px;
+    -fx-letter-spacing: 2px;
+}
+
+.input-label {
+    -fx-text-fill: #334155;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.error-text {
+    -fx-text-fill: #e11d48; /* Vibrant Red for warnings */
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+/* --- 5. INTERACTION (INPUTS & BUTTONS) --- */
+.modern-input {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 12;
+    -fx-padding: 12;
+    -fx-font-size: 14px;
+}
+
+/* Attractive glow when the user clicks the input */
+.modern-input:focused {
+    -fx-border-color: #10b981; /* Glow Emerald on focus */
+    -fx-border-width: 2;
+}
+
+.gradient-button {
+    /* Emerald Green to Ocean Blue mix */
+    -fx-background-color: linear-gradient(to right, #10b981, #0ea5e9);
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-font-weight: bold;
+    -fx-padding: 15 30;
+    -fx-cursor: hand;
+}
+
+.gradient-button:hover {
+    -fx-background-color: linear-gradient(to right, #34d399, #38bdf8);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+/* Existing styles remain... */
+
+.forgot-link {
+    -fx-text-fill: #3b82f6;
+    -fx-font-size: 12px;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+.forgot-link:hover { -fx-text-fill: #60a5fa; }
+
+.status-text {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+}
+
+.create-account-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: #3b82f6;
+    -fx-border-radius: 20;
+    -fx-text-fill: black;
+    -fx-padding: 5 15;
+    -fx-cursor: hand;
+}
+.create-account-btn:hover {
+    -fx-background-color: rgba(59, 130, 246, 0.1);
+}
+/* --- 6. PILL ROLE SELECTOR (CENTERED STYLE) --- */
+.role-pill-container {
+    -fx-background-color: #f1f5f9; /* Light grey-blue background */
+    -fx-background-radius: 30;
+    -fx-padding: 4; /* Space between edge and buttons */
+    -fx-border-color: rgba(0, 0, 0, 0.05);
+    -fx-border-radius: 30;
+}
+
+.pill-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b; /* Slate Gray */
+    -fx-background-radius: 25;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.pill-button:hover {
+    -fx-text-fill: #0ea5e9;
+}
+
+/* The active/selected state for the pill */
+.pill-button-active {
+    -fx-background-color: white;
+    -fx-text-fill: #0d9488; /* Emerald Teal */
+    -fx-background-radius: 25;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 20;
+    /* Soft shadow to make it look like it's floating on the pill track */
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+/* --- 7. PROFILE ICON & MISC --- */
+.profile-icon-placeholder {
+    -fx-fill: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+    -fx-stroke: #cbd5e1;
+    -fx-stroke-width: 1;
+}
+
+/* Custom style for the Username/Password labels to make them elegant */
+.sub-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+}
+
+/* Smooth fade for the error label */
+.error-text {
+    -fx-text-fill: #ef4444;
+    -fx-font-size: 12px;
+    -fx-padding: 5 0 0 0;
+}
+/* Base Pill Button Style */
+.pill-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b;
+    -fx-cursor: hand;
+    -fx-transition: 0.3s;
+}
+
+/* Admin Styling */
+.pill-admin-active {
+    -fx-background-color: #7c3aed; /* Purple */
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+}
+.pill-button:hover {
+    -fx-background-color: rgba(124, 58, 237, 0.1);
+}
+
+/* Staff/Faculty Styling */
+.pill-staff-active {
+    -fx-background-color: #0891b2; /* Cyan/Blue */
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+}
+.pill-staff-hover:hover {
+    -fx-background-color: rgba(8, 145, 178, 0.1);
+}
+
+/* Student Styling */
+.pill-student-active {
+    -fx-background-color: #16a34a; /* Green */
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+}
+.pill-student-hover:hover {
+    -fx-background-color: rgba(22, 163, 74, 0.1);
+}
+
+/* The Sign-In Button Change (Dynamic Gradient) */
+.btn-admin { -fx-background-color: linear-gradient(to right, #7c3aed, #4f46e5); }
+.btn-staff { -fx-background-color: linear-gradient(to right, #0891b2, #0e7490); }
+.btn-student { -fx-background-color: linear-gradient(to right, #16a34a, #15803d); }
+
+
+
+/*AdminDashBoardStyle part (180-298)*/
+/* Matches styleClass="main-container" */
+/* --- Main Layout Colors --- */
+/* --- 1. GLOBAL ROOT --- */
+.main-container {
+    -fx-background-color: #f8fafc;
+    -fx-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* --- 2. SIDEBAR: SKY BLUE TO SMOOTH GREEN --- */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom right, #4fc3f7, #66bb6a) !important;
+    -fx-min-width: 300;
+    -fx-max-width: 300;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 20, 0, 0, 0);
+}
+
+/* ScrollPane Fix: Ensures no black backgrounds leak through */
+.sidebar .sidebar-scroll,
+.sidebar .sidebar-scroll .viewport,
+.sidebar .sidebar-scroll .content {
+    -fx-background-color: transparent !important;
+    -fx-background: transparent !important;
+    -fx-border-color: transparent !important;
+}
+
+/* --- 3. STATS SECTION (Glassmorphism + Glow) --- */
+.sidebar-stats-container {
+    -fx-padding: 10 0;
+}
+
+.sidebar-stat-box {
+    -fx-background-color: rgba(255, 255, 255, 0.2) !important;
+    -fx-padding: 18;
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-transition: all 0.3s ease-in-out;
+}
+
+.sidebar-stat-box:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.35) !important;
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 255, 255, 0.5), 15, 0, 0, 0);
+    -fx-translate-y: -2;
+    -fx-cursor: hand;
+}
+
+.sidebar-stat-label { -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-opacity: 0.9; }
+.sidebar-stat-value { -fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: 800; }
+
+/* --- 4. QUICK ACTIONS (Now with ALL hovers fixed) --- */
+.section-header-small {
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 0;
+    -fx-letter-spacing: 1px;
+}
+
+.sidebar-btn {
+    -fx-padding: 12 15;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-text-fill: white !important;
+    -fx-font-weight: bold;
+    -fx-transition: all 0.25s ease;
+}
+
+/* 1. APPROVE BEAUTY HOVER (Emerald Green) */
+.btn-approve { -fx-background-color: rgba(255, 255, 255, 0.15) !important; -fx-border-color: rgba(255, 255, 255, 0.4); }
+.btn-approve:hover {
+    -fx-background-color: #2ecc71 !important;
+    -fx-border-color: #2ecc71;
+    -fx-effect: dropshadow(three-pass-box, rgba(46, 204, 113, 0.6), 15, 0, 0, 0);
+}
+
+/* 2. REJECT BEAUTY HOVER (Vibrant Red) */
+.btn-reject { -fx-background-color: rgba(255, 255, 255, 0.1) !important; -fx-border-color: rgba(255, 255, 255, 0.3); }
+.btn-reject:hover {
+    -fx-background-color: #e74c3c !important;
+    -fx-border-color: #ff7675;
+    -fx-effect: dropshadow(three-pass-box, rgba(231, 76, 60, 0.6), 15, 0, 0, 0);
+}
+
+/* 3. EXPORT BEAUTY HOVER (Azure Blue) */
+.btn-export { -fx-background-color: rgba(255, 255, 255, 0.1) !important; -fx-border-color: rgba(255, 255, 255, 0.3); }
+.btn-export:hover {
+    -fx-background-color: #0984e3 !important;
+    -fx-effect: dropshadow(three-pass-box, rgba(9, 132, 227, 0.6), 15, 0, 0, 0);
+}
+
+/* 4. RESET TABLE BEAUTY HOVER (Soft White) */
+.btn-reset { -fx-background-color: transparent; -fx-border-color: rgba(255, 255, 255, 0.5); }
+.btn-reset:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.25) !important;
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 255, 255, 0.3), 12, 0, 0, 0);
+}
+
+/* --- 5. TOP SIGN OUT (Premium Pill Decoration) --- */
+.btn-signout-top {
+    -fx-background-color: white !important;
+    -fx-text-fill: #ef4444 !important;
+    -fx-border-color: #fecaca;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 50;
+    -fx-background-radius: 50;
+    -fx-padding: 10 28;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s;
+}
+
+.btn-signout-top:hover {
+    -fx-background-color: #ef4444 !important;
+    -fx-text-fill: white !important;
+    -fx-border-color: #ef4444 !important;
+    -fx-effect: dropshadow(three-pass-box, rgba(239, 68, 68, 0.4), 15, 0, 0, 0);
+}
+
+/* --- 6. TABLE & SEARCH --- */
+.search-field {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+}
+
+.search-field:focused {
+    -fx-border-color: #4fc3f7;
+    -fx-effect: dropshadow(three-pass-box, rgba(79, 195, 247, 0.3), 12, 0, 0, 0);
+}
+
+.modern-table {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #e2e8f0;
+}
+
+.modern-table .table-row-cell:selected {
+    -fx-background-color: #55efc4;
+}
+/*DashBoard style part*(298-473)*/
+/* --- Base Layout --- */
+/* Main Layout Container */
+/* --- 1. GLOBAL SMOOTHING --- */
+.main-container {
+    -fx-background-color: #f8fafc; /* Very light, clean slate background */
+}
+
+/* --- 2. SOFT SKY SIDEBAR (Airy & Modern) --- */
+.sidebar-academic {
+    /* Soft pastel gradient to replace the bold dark blue */
+    -fx-background-color: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+    -fx-padding: 30 20;
+    -fx-border-color: #bae6fd;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-logo-academic {
+    -fx-text-fill: #0ea5e9; /* Sky Blue logo */
+    -fx-font-size: 24;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 3;
+}
+
+/* Enrollment Status Box (Glassy Look) */
+.academic-status-box {
+    -fx-background-color: rgba(255, 255, 255, 0.6);
+    -fx-padding: 12;
+    -fx-background-radius: 12;
+    -fx-border-color: #bae6fd;
+    -fx-border-width: 0.5;
+}
+
+/* --- 3. NAVIGATION BUTTONS (Refined) --- */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b; /* Soft Slate Gray instead of bold black */
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 15;
+    -fx-font-size: 13.5;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+    -fx-text-fill: #0ea5e9;
+}
+
+.nav-button-active {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #0ea5e9;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(14, 165, 233, 0.1), 10, 0, 0, 2);
+}
+
+/* Sign Out Button */
+.btn-outline-logout-academic {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+    -fx-padding: 8 12;
+    -fx-cursor: hand;
+}
+
+.btn-outline-logout-academic:hover {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #ef4444;
+    -fx-border-color: #fee2e2;
+}
+
+/* --- 4. HEADER & PROFILE AREA --- */
+.content-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: #f8fafc;
+}
+
+.content-padding {
+    -fx-padding: 40;
+}
+
+.header-title-academic {
+    -fx-font-size: 26;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.header-subtitle-academic {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14;
+}
+
+.user-name-academic {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 15;
+}
+
+.user-discipline-academic {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12;
+}
+
+/* --- 5. SMOOTH STAT CARDS --- */
+.stat-card-academic {
+    -fx-background-color: #ffffff;
+    -fx-padding: 22;
+    -fx-background-radius: 20;
+    -fx-border-color: #f1f5f9;
+    /* Ultra-light shadow for smoothness */
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.03), 15, 0, 0, 4);
+}
+
+.academic-card-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: bold;
+    -fx-font-size: 10.5;
+    -fx-letter-spacing: 0.5;
+}
+
+.academic-card-value {
+    -fx-font-size: 32;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.academic-card-value-blue {
+    -fx-font-size: 32;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0ea5e9;
+}
+
+/* Smooth Progress Bar */
+.academic-progress .bar {
+    -fx-background-color: #0ea5e9;
+    -fx-background-radius: 20;
+}
+.academic-progress .track {
+    -fx-background-color: #f0f9ff;
+    -fx-background-radius: 20;
+}
+
+/* --- 6. ACTIVITY SECTION --- */
+.activity-section-container {
+    -fx-background-color: transparent;
+}
+
+.section-title-academic {
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.activity-list-academic {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 20;
+    -fx-border-color: #f1f5f9;
+    -fx-padding: 15;
+}
+
+.btn-link-academic {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0ea5e9;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.loading-text {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-style: italic;
+    -fx-padding: 20;
+}
+.student-logout-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #10b981;
+    -fx-border-color: rgba(16, 185, 129, 0.4);
+    -fx-border-radius: 10;
+    -fx-transition: 0.3s;
+}
+
+.student-logout-btn:hover {
+    -fx-background-color: #ef4444; /* Emergency Red */
+    -fx-text-fill: white;
+    -fx-border-color: #dc2626;
+    -fx-effect: dropshadow(three-pass-box, rgba(239, 68, 68, 0.3), 10, 0, 0, 0);
+}
+
+
+
+/*portfolio Style part (476- 646)
+/* Isolated Portfolio Root */
+/* --- 1. THE COMPACT PORTFOLIO STAGE --- */
+./* Main Background */
+.root-pane {
+    -fx-background-color: #f0f4f8;
+}
+.content-body {
+    -fx-spacing: 20;
+
+}
+/* The Main Card */
+.dashboard-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 10);
+}
+
+/* Header with Blue Gradient */
+.header-section {
+    -fx-background-color: linear-gradient(to right, #1e3799, #4a69bd);
+    -fx-background-radius: 20 20 0 0;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-family: "System";
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+}
+
+.header-subtitle {
+    -fx-text-fill: #dcdde1;
+}
+
+/* Input Fields (TextField, TextArea, DatePicker, ComboBox) */
+.modern-input, .modern-combo, .modern-datepicker {
+    -fx-background-radius: 10;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 10;
+    -fx-background-color: white;
+}
+
+.modern-input:focused, .modern-combo:focused {
+    -fx-border-color: #4a69bd;
+}
+
+/* File Upload Section */
+.file-upload-box {
+    -fx-background-color: #f1f2f6;
+    -fx-padding: 12;
+    -fx-background-radius: 12;
+}
+
+.upload-btn {
+    -fx-background-color: #4a69bd;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+
+.file-label {
+    -fx-text-fill: #718093;
+}
+
+/* Status Labels */
+.status-small-tag {
+    -fx-text-fill: #a4b0be;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.status-active-text {
+    -fx-text-fill: #2ecc71;
+    -fx-font-weight: bold;
+}
+
+/* Buttons */
+.cancel-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #7f8c8d;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 10;
+    -fx-font-weight: bold;
+}
+
+.cancel-btn:hover {
+    -fx-background-color: #f1f2f6;
+}
+
+.save-btn {
+    -fx-background-color: #1e3799;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+}
+
+.save-btn:hover {
+    -fx-background-color: #4a69bd;
+}
+/* --- 7. DYNAMIC RECENT ACTIVITY ROWS --- */
+
+/* The Container for each record */
+.activity-row {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #f1f5f9;
+    -fx-border-width: 0 0 1 0; /* Thin divider line between records */
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.activity-row:hover {
+    -fx-background-color: #f8fafc; /* Subtle sky tint on hover */
+}
+
+/* Faculty Feedback Text Styling */
+.faculty-comment-text {
+    -fx-text-fill: #64748b; /* Slate gray for readability */
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    /* Ensures long comments don't break the layout */
+    -fx-wrap-text: true;
+}
+
+/* The small "RESULT" header above the grade */
+.result-header-text {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1;
+}
+
+/* The Grade/Result Badge */
+.badge-passed {
+    -fx-background-color: #f0fdf4; /* Soft green background */
+    -fx-text-fill: #16a34a;        /* Dark green text */
+    -fx-padding: 5 12;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-border-color: #dcfce7;
+    -fx-border-width: 1;
+}
+
+/* --- 8. CLEAR HISTORY & EMPTY STATES --- */
+
+/* Style for the Clear History button in the dashboard */
+.btn-clear-history {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 15;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+}
+
+.btn-clear-history:hover {
+    -fx-background-color: #fff1f2; /* Light red tint */
+    -fx-text-fill: #e11d48;        /* Danger red */
+    -fx-border-color: #fecdd3;
+}
+
+/* Placeholder text when history is empty */
+.loading-text {
+    -fx-text-fill: #94a3b8;
+    -fx-font-style: italic;
+    -fx-font-size: 13px;
+    -fx-padding: 30;
+}
+
+/* This MyPortfolio style part (404_459*/
+/* Gallery Container */
+.gallery-container {
+    -fx-background-color: #f4f7f9;
+}
+
+/* Header Text */
+.gallery-header {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* ListView Styling */
+.gallery-list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-border-color: #a0d2eb;
+    -fx-border-width: 2;
+    -fx-border-radius: 15;
+    -fx-padding: 10;
+}
+
+/* ListCell Styling (Inside the ListView) */
+.gallery-list-view .list-cell:filled:selected {
+    -fx-background-color: #e3f2fd;
+    -fx-text-fill: #007bff;
+}
+
+.gallery-list-view .list-cell:filled:hover {
+    -fx-background-color: #f1f8ff;
+}
+
+/* Secondary Button (Back) */
+.btn-secondary {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #5a6268;
+}
+
+/* Primary Blue Button (Submit) */
+.btn-primary-blue {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-primary-blue:hover {
+    -fx-background-color: #0069d9;
+}
+
+.activity-item {
+}
+
+
+/* this style part for faculty review part*/
+
+/* ============================================================
+   1. ROOT & GLOBAL THEME
+   ============================================================ */
+./* ============================================================
+   1. GLOBAL & WORKSPACE
+   ============================================================ */
+.main-container {
+    -fx-background-color: #f1f5f9;
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+.workspace {
+    -fx-background-color: transparent;
+}
+
+/* ============================================================
+   2. SIDEBAR NAVIGATION
+   ============================================================ */
+.sidebar {
+    -fx-background-color: #0f172a; /* Matches the dark AMAZI sidebar */
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 25, 0, 0, 0);
+}
+
+.sidebar-logo {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-btn, .sidebar-btn-active {
+    -fx-font-size: 16px;
+    -fx-padding: 16 25;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+}
+
+.sidebar-btn-active {
+    -fx-background-color: #3b82f6; /* Blue active state in your image */
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+/* ============================================================
+   3. TABLE VIEW (Matches your Table design)
+   ============================================================ */
+.table-container {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 15;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 20, 0, 0, 10);
+}
+
+.modern-table {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Specifically styles the dark header bar in your image */
+.modern-table .column-header-background {
+    -fx-background-color: #334155;
+    -fx-background-radius: 15 15 0 0;
+}
+
+.modern-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 45;
+}
+
+.modern-table .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+/* ============================================================
+   4. EVALUATION TOOLKIT (The White Card)
+   ============================================================ */
+.evaluation-toolkit-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 30, 0, 0, 15);
+}
+
+.toolkit-header-small {
+    -fx-text-fill: #3b82f6;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.detail-name-large {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.detail-project-sub {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 15px;
+}
+
+/* ============================================================
+   5. FORMS & INPUTS
+   ============================================================ */
+.toolkit-text-area, .toolkit-text-field {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.input-label-bold {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1e293b;
+}
+
+/* ============================================================
+   6. ACTION BUTTONS (Matches Abay Shimelis screen)
+   ============================================================ */
+.btn-approve-large {
+    -fx-background-color: #10b981; /* Green Button */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 14;
+    -fx-background-radius: 12;
+}
+
+.btn-needs-revision {
+    -fx-background-color: #64748b; /* Gray Button */
+    -fx-text-fill: white;
+    -fx-padding: 12;
+    -fx-background-radius: 12;
+}
+
+.btn-reject-red {
+    -fx-background-color: #fee2e2; /* Light Red Button */
+    -fx-text-fill: #ef4444;
+    -fx-padding: 12;
+    -fx-background-radius: 12;
+}
+
+/* Faculty Logout Styling */
+.faculty-logout-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+}
+
+/* Unique hover color for Faculty */
+.faculty-logout-btn:hover {
+    -fx-background-color: #ef4444; /* Vivid Red warning */
+    -fx-text-fill: white;
+    -fx-border-color: #b91c1c;
+}
+/* ============================================================
+   TYPOGRAPHY: Page Header Section
+   ============================================================ */
+.page-title {
+    -fx-font-size: 34px;           /* Large, prominent heading */
+    -fx-font-weight: bold;         /* Bold weight as seen in AMAZI screenshots */
+    -fx-text-fill: #1e293b;        /* Dark slate color for readability */
+    -fx-padding: 0;
+}
+
+.page-subtitle {
+    -fx-font-size: 16px;           /* Slightly larger than standard body text */
+    -fx-text-fill: #64748b;        /* Muted gray color to create hierarchy */
+    -fx-font-weight: normal;
+}
+
+/* Optional: Add a small gap between the two labels if they are in a VBox */
+.workspace > VBox {
+    -fx-spacing: 5;
+}

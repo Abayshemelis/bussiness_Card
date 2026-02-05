@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.Circle?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+
+<HBox fx:controller="com.amazi.controller.StudentDashboardController"
+      styleClass="main-container" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <stylesheets>
+        <URL value="@/css/style.css" />
+    </stylesheets>
+
+    <VBox prefWidth="280" spacing="25" styleClass="sidebar-academic">
+        <padding>
+            <Insets top="30" right="20" bottom="30" left="20"/>
+        </padding>
+
+        <Label text="Student" styleClass="sidebar-logo-academic"/>
+
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <Button text="Dashboard Insights" onAction="#handleDashboardHome" maxWidth="Infinity" styleClass="nav-button-active"/>
+            <Button text="Academic Portfolios" onAction="#handleCreatePortfolio" maxWidth="Infinity" styleClass="nav-button"/>
+            <Button text="System Settings" onAction="#handleSystemSettings" maxWidth="Infinity" styleClass="nav-button"/>
+        </VBox>
+
+        <VBox spacing="10" styleClass="academic-status-box">
+            <Label text="ENROLLMENT STATUS" styleClass="status-label-small"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Circle radius="4" fill="#10b981"/>
+                <Label text="Active Student" styleClass="status-text-smooth"/>
+            </HBox>
+        </VBox>
+
+        <Button fx:id="logoutButton"
+                text="Sign Out"
+                onAction="#handleLogout"
+                maxWidth="Infinity"
+                styleClass="btn-outline-logout-academic, student-logout-btn"/>
+    </VBox>
+
+    <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS" styleClass="content-scroll-pane">
+        <VBox spacing="35" styleClass="content-padding">
+
+            <HBox alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="Student Overview" styleClass="header-title-academic"/>
+                    <Label fx:id="welcomeLabel" text="Welcome back, Dear Student" styleClass="header-subtitle-academic"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox alignment="CENTER_RIGHT">
+                        <Label text="Dear Student" styleClass="user-name-academic"/>
+                        <Label text="ID: 1003/16 • Computer Science" styleClass="user-discipline-academic"/>
+                    </VBox>
+
+                    <StackPane onMouseClicked="#handleImageUpload" style="-fx-cursor: hand;">
+                        <ImageView fx:id="userProfileImage" fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                            <Image url="@Images/img.png" />
+                            <clip><Circle centerX="24.0" centerY="24.0" radius="24.0" /></clip>
+                        </ImageView>
+                        <Circle radius="24.0" fill="transparent" stroke="#bae6fd" strokeWidth="1.5"/>
+                    </StackPane>
+                </HBox>
+            </HBox>
+
+            <VBox fx:id="mainContentArea" spacing="30">
+
+                <HBox spacing="25">
+                    <VBox fx:id="creditHourSection" HBox.hgrow="ALWAYS" spacing="12" styleClass="stat-card-academic">
+                        <Label text="COMPLETED CREDITS" styleClass="academic-card-label"/>
+                        <Label text="124" styleClass="academic-card-value"/>
+                        <ProgressBar progress="0.75" maxWidth="Infinity" styleClass="academic-progress"/>
+                    </VBox>
+
+                    <VBox fx:id="cgpaSection" HBox.hgrow="ALWAYS" spacing="12" styleClass="stat-card-academic">
+                        <Label text="CURRENT GPA / GRADE" styleClass="academic-card-label"/>
+                        <HBox alignment="BASELINE_LEFT" spacing="5">
+                            <Label fx:id="portfolioScoreLabel" text="3.8" styleClass="academic-card-value-blue"/>
+                            <Label text="/ 4.0" styleClass="academic-card-subtext"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <VBox fx:id="historySection" spacing="20" styleClass="activity-section-container">
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Recent Academic Records" styleClass="section-title-academic"/>
+                        <Button text="Clear History" onAction="#handleClearHistory" styleClass="btn-clear-history"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="View Full Transcript" styleClass="btn-link-academic"/>
+                    </HBox>
+
+                    <VBox fx:id="activityListContainer" spacing="0" styleClass="activity-list-academic">
+                        <Label text="Accessing academic database..." styleClass="loading-text"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

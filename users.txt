@@ -1,0 +1,6 @@
+4|Elias Jarso|EliasJ|Hu|1234|Faculty
+10|Abay shimelis|aby|hu|121212|Admin
+11|Yoseph wendimu|yoseph|hawassa  University|111111|Student
+12|Edgat Adisu|edu|Hawassa   University|222222|Student
+13|Nejwa Abrar|nejwa|Hawassa University|333333|Student
+14|Kirubel Getahun|kira|Hawassa University|444444|Student
